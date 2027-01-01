@@ -62,7 +62,10 @@ python3 -m http.server 8000
 | `index.html` / `style.css` | 画面 |
 | `game.js` | ゲームロジック(DOM非依存) |
 | `ui.js` | 描画・操作・保存 |
-| `art.js` | カードの絵柄(SVGを生成) |
+| `art.js` | カードの絵柄の読み込み |
+| `cards/` | カードのSVG(`cards/game/` はゲーム用) |
+| `cards.html` | カードの絵柄の確認ページ |
+| `tools/` | カードの生成(`node tools/make-cards.js`) |
 | `manifest.webmanifest` / `icons/` | PWAの設定とアイコン(`icons/*.svg` が元の絵) |
 | `sw.js` | Service Worker(オフライン対応) |
 | `test/game.test.js` | ロジックのテスト |
@@ -73,6 +76,10 @@ python3 -m http.server 8000
 配信ファイル(HTML・CSS・JavaScript・manifest・アイコン)や `sw.js` を変更したら、`npm test` を実行します。テストが失敗して新しい値が表示されるので、`sw.js` の `VERSION` をその値に書き換えてからコミットします。配信ファイルを追加したときは、`sw.js` の `ASSETS` にも追加します。
 
 公開中のページは、オンラインで開き直すと新しい版を取り込みます。画面と静的ファイルの版がそろうように、更新直後はもう一度再読み込みしてください。
+
+## 絵札について
+
+J・Q・Kは Wikimedia Commons の "English pattern"(作者: Dmitry Fomin、CC0 1.0)を使っています。詳しくは [tools/court/README.md](tools/court/README.md) を参照してください。その他のカードは自作です。
 
 ## テスト
 

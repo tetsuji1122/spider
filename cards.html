@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>トランプの絵柄の確認</title>
+  <style>
+    body { margin: 0; padding: 12px; background: #17663a; color: #fff; font-family: system-ui, sans-serif; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    h2 { margin: 16px 0 6px; font-size: 16px; }
+    .sizes button { min-height: 44px; padding: 0 16px; margin-right: 6px; font-size: 16px; border: 0; border-radius: 8px; }
+    .sizes button[aria-pressed="true"] { background: #ffb300; font-weight: bold; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .row img { width: var(--w, 170px); aspect-ratio: 5 / 7; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+    #zoom { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.75); }
+    #zoom[hidden] { display: none; }
+    #zoom img { height: 92vh; max-width: 92vw; }
+  </style>
+</head>
+<body>
+  <h1>トランプの絵柄の確認</h1>
+  <div class="sizes">
+    <button type="button" data-w="112px" aria-pressed="false">ゲームの大きさ</button>
+    <button type="button" data-w="170px" aria-pressed="true">大きめ</button>
+    <button type="button" data-w="250px" aria-pressed="false">原寸</button>
+    <span>カードをタップすると拡大します</span>
+  </div>
+  <main></main>
+  <div id="zoom" hidden><img alt=""></div>
+  <script>
+    const main = document.querySelector('main');
+    const zoom = document.getElementById('zoom');
+    const ranks = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, '0'));
+    const groups = [
+      ['絵札', ['spade', 'heart', 'club', 'diamond'].flatMap((s) => ['11', '12', '13'].map((r) => `${s}-${r}`))],
+      ['スペード', ranks.map((r) => `spade-${r}`)],
+      ['ハート', ranks.map((r) => `heart-${r}`)],
+      ['クラブ', ranks.map((r) => `club-${r}`)],
+      ['ダイヤ', ranks.map((r) => `diamond-${r}`)],
+      ['ジョーカーと裏面', ['joker-black', 'joker-red', 'back']],
+    ];
+    for (const [title, names] of groups) {
+      const h = document.createElement('h2');
+      h.textContent = title;
+      const row = document.createElement('div');
+      row.className = 'row';
+      for (const name of names) {
+        const img = document.createElement('img');
+        img.src = `cards/${name}.svg`;
+        img.alt = name;
+        img.addEventListener('click', () => { zoom.firstChild.src = img.src; zoom.hidden = false; });
+        row.appendChild(img);
+      }
+      main.append(h, row);
+    }
+    zoom.addEventListener('click', () => { zoom.hidden = true; });
+    const buttons = document.querySelectorAll('[data-w]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      document.documentElement.style.setProperty('--w', button.dataset.w);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    }));
+  </script>
+</body>
+</html>

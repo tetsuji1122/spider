@@ -45,3 +45,9 @@ test('画面が使うファイルはすべてキャッシュ対象になって�
     assert.ok(assets.includes(file), `sw.js の ASSETS に ${file} を追加してください`);
   });
 });
+
+test('カードの絵柄はすべて存在し、キャッシュ対象になっている', () => {
+  const art = fs.readdirSync(path.join(root, 'cards/game')).map((file) => `cards/game/${file}`);
+  assert.strictEqual(art.length, 52);
+  [...art, 'cards/back.svg'].forEach((file) => assert.ok(assets.includes(file), `sw.js の ASSETS に ${file} を追加してください`));
+});

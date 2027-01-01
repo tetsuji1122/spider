@@ -1,6 +1,6 @@
 // オフラインで遊べるようにする Service Worker
 // VERSION は配信ファイルの内容から決まる値。ファイルを変えて npm test を実行すると、設定すべき値が表示される
-const VERSION = '89408a569ee9';
+const VERSION = '14df0ccc3e86';
 
 // 同じオリジン(github.io)の他のサイトのキャッシュを消さないように接頭辞を付ける
 const PREFIX = 'spider-';
@@ -17,6 +17,10 @@ const ASSETS = [
   'icons/icon-512.png',
   'icons/icon-maskable-192.png',
   'icons/icon-maskable-512.png',
+  'cards/back.svg',
+  ...['spade', 'heart', 'club', 'diamond'].flatMap((suit) => Array.from(
+    { length: 13 }, (_, i) => `cards/game/${suit}-${String(i + 1).padStart(2, '0')}.svg`,
+  )),
 ];
 
 self.addEventListener('install', (event) => {

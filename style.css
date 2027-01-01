@@ -68,9 +68,9 @@ button:disabled { opacity: .45; cursor: default; }
   font-size: 15px;
   border: 2px solid #fff;
   border-radius: 8px;
-  background: repeating-linear-gradient(45deg, #1d4f9c 0 5px, #2a66bd 5px 10px);
-  box-shadow: 3px 3px 0 #dfe6f3, 5px 5px 0 #1d4f9c;
-  text-shadow: 0 1px 3px #000;
+  background: #c4122f url("cards/back.svg") center / 100% auto;
+  box-shadow: 3px 3px 0 #fff, 5px 5px 0 #8d0d22;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000;
 }
 #stock.empty { background: none; border-style: dashed; box-shadow: none; }
 
@@ -99,8 +99,8 @@ button:disabled { opacity: .45; cursor: default; }
 }
 .card.red { color: var(--red); }
 .card.down {
-  background: repeating-linear-gradient(45deg, #1d4f9c 0 5px, #2a66bd 5px 10px);
-  border: 2px solid #fff;
+  background: #c4122f url("cards/back.svg") center / 100% 100%;
+  border: 0;
   cursor: default;
 }
 .corner {
@@ -120,6 +120,7 @@ button:disabled { opacity: .45; cursor: default; }
   bottom: 3px;
   width: 100%;
   height: calc(var(--ch) - var(--cw) * .37 - 6px);
+  object-fit: contain;
   pointer-events: none;
 }
 .card.selected { background: #fff3a6; box-shadow: 0 0 0 3px #ffb300; }
