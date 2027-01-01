@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>スパイダーソリティア</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="buttons">
+      <button type="button" id="btn-new">新規ゲーム</button>
+      <button type="button" id="btn-restart">やり直し</button>
+      <button type="button" id="btn-undo">戻す</button>
+      <button type="button" id="btn-hint">ヒント</button>
+    </div>
+    <div class="stats">
+      <div>手数<strong id="moves">0</strong></div>
+      <div>時間<strong id="time">0:00</strong></div>
+      <div>完成<strong id="completed">0/8</strong></div>
+    </div>
+    <div id="foundations"></div>
+    <button type="button" id="stock" aria-label="山札"></button>
+  </header>
+
+  <main id="board"></main>
+
+  <div id="toast" role="status"></div>
+
+  <div id="new-dialog" class="overlay" hidden>
+    <div class="panel">
+      <h2>新規ゲーム</h2>
+      <p>難易度を選んでください</p>
+      <div class="choices">
+        <button type="button" data-suits="1">1スート<small>やさしい</small></button>
+        <button type="button" data-suits="2">2スート<small>ふつう</small></button>
+        <button type="button" data-suits="4">4スート<small>むずかしい</small></button>
+      </div>
+      <button type="button" class="cancel">キャンセル</button>
+    </div>
+  </div>
+
+  <div id="restart-dialog" class="overlay" hidden>
+    <div class="panel">
+      <h2>やり直し</h2>
+      <p>同じ配りで最初からやり直しますか？</p>
+      <div class="choices">
+        <button type="button" id="restart-ok">やり直す</button>
+        <button type="button" class="cancel">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="win" class="overlay" hidden>
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="panel">
+      <h2>🎉 クリア！ 🎉</h2>
+      <p id="win-stats"></p>
+      <div class="choices">
+        <button type="button" id="win-new">新規ゲーム</button>
+        <button type="button" id="win-restart">同じ配りでもう一度</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
