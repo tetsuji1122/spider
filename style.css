@@ -196,3 +196,13 @@ button:disabled { opacity: .45; cursor: default; }
   #confetti { display: none; }
   #win .panel, .card.hint-from::after { animation: none; }
 }
+
+/* 縦画面のタッチ端末では、横向きにするよう案内する */
+#rotate { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate {
+    display: flex; position: fixed; inset: 0; z-index: 100;
+    align-items: center; justify-content: center; padding: 24px;
+    font-size: 24px; font-weight: 700; text-align: center; color: #fff; background: #17663a;
+  }
+}

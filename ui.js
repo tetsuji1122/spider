@@ -53,7 +53,8 @@
   }
 
   // ---------- タイマー ----------
-  const dialogOpen = () => !!document.querySelector('.overlay:not([hidden])');
+  const dialogOpen = () => !!document.querySelector('.overlay:not([hidden])')
+    || window.matchMedia('(orientation: portrait) and (pointer: coarse)').matches; // 横向き案内の表示中
 
   // 最初の1手からクリアまで、ダイアログがない間だけ数える
   function addTime() {
