@@ -61,10 +61,7 @@ function back() {
     + '</g>';
 }
 
-fs.mkdirSync(path.join(out, 'game'), { recursive: true });
-// ゲーム用: 上段の数字は画面側で大きく描くので、中央の絵だけにする
-const writeArt = (name, body) => fs.writeFileSync(path.join(out, 'game', `${name}.svg`),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 44 172 262" width="172" height="262">${body}</svg>\n`);
+fs.mkdirSync(out, { recursive: true });
 const write = (name, body) => fs.writeFileSync(path.join(out, `${name}.svg`), svg(body));
 
 NAMES.forEach((name, suit) => {
@@ -72,10 +69,9 @@ NAMES.forEach((name, suit) => {
     const body = rank === 1 ? ace(suit) : rank <= 10 ? pips(suit, rank) : court(`${name}-${rank}`);
     const file = `${name}-${String(rank).padStart(2, '0')}`;
     write(file, body + index(suit, rank));
-    writeArt(file, body);
   }
 });
 write('joker-black', joker(colorOf(0)));
 write('joker-red', joker(colorOf(1)));
 write('back', back());
-console.log(`${fs.readdirSync(out).length - 1} cards, ${fs.readdirSync(path.join(out, 'game')).length} game art`);
+console.log(`${fs.readdirSync(out).length} files`);

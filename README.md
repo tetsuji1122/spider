@@ -63,7 +63,7 @@ python3 -m http.server 8000
 | `game.js` | ゲームロジック(DOM非依存) |
 | `ui.js` | 描画・操作・保存 |
 | `art.js` | カードの絵柄の読み込み |
-| `cards/` | カードのSVG(`cards/game/` はゲーム用) |
+| `cards/` | カードのSVG |
 | `cards.html` | カードの絵柄の確認ページ |
 | `tools/` | カードの生成(`node tools/make-cards.js`) |
 | `manifest.webmanifest` / `icons/` | PWAの設定とアイコン(`icons/*.svg` が元の絵) |

@@ -6,7 +6,6 @@
   const SAVE_KEY = 'spider-solitaire-v1';
   // U+FE0E で絵文字表示を防ぐ
   const SUITS = ['♠', '♥', '♣', '♦'].map((c) => c + '\uFE0E');
-  const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const DRAG_THRESHOLD = 8;
   const DOUBLE_TAP_MS = 400;
 
@@ -104,9 +103,8 @@
       el.className = 'card down';
       return el;
     }
-    el.className = isRed(card.s) ? 'card red' : 'card';
-    el.innerHTML = `<div class="corner"><span>${RANKS[card.r]}</span><span>${SUITS[card.s]}</span></div>`
-      + window.CardArt.cardSvg(card.s, card.r);
+    el.className = 'card';
+    el.innerHTML = window.CardArt.cardSvg(card.s, card.r);
     return el;
   }
 
@@ -126,10 +124,6 @@
         el.dataset.idx = idx;
         el.style.top = `${y}px`;
         const step = card.up ? off.up : off.down;
-        // 重なりが狭いときは、見える範囲に収まるよう文字を小さくする
-        if (card.up && idx < column.length - 1 && step < cw * 0.34) {
-          el.firstChild.style.fontSize = `${Math.max(11, step * 0.95)}px`;
-        }
         if (selected && selected.col === col && idx >= selected.idx) el.classList.add('selected');
         if (hint && hint !== 'deal') {
           if (hint[0] === col && idx >= hint[1]) el.classList.add('hint-from');

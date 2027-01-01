@@ -92,43 +92,36 @@ button:disabled { opacity: .45; cursor: default; }
   overflow: hidden;
   color: var(--black);
   background: #fff;
-  border: 1px solid #555;
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow: 0 -1px 3px rgba(0,0,0,.25);
   cursor: pointer;
 }
-.card.red { color: var(--red); }
 .card.down {
   background: #c4122f url("cards/back.svg") center / 100% 100%;
   border: 0;
   cursor: default;
 }
-.corner {
-  display: flex;
-  justify-content: space-between;
-  padding: 1px calc(var(--cw) * .07) 0;
-  font-size: calc(var(--cw) * .32);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -.04em;
-  white-space: nowrap;
-}
-/* 上段は大きな数字とスート、その下に絵柄 */
 .card .art {
-  position: absolute;
-  left: 0;
-  bottom: 3px;
+  display: block;
   width: 100%;
-  height: calc(var(--ch) - var(--cw) * .37 - 6px);
-  object-fit: contain;
+  height: 100%;
   pointer-events: none;
 }
-.card.selected { background: #fff3a6; box-shadow: 0 0 0 3px #ffb300; }
-.card.hint-from { animation: blink .5s ease-in-out infinite alternate; box-shadow: 0 0 0 4px #00d5ff; }
+.card.selected { box-shadow: 0 0 0 3px #ffb300; }
+.card.hint-from { box-shadow: 0 0 0 4px #00d5ff; }
+/* 絵の上に色を重ねる */
+.card.selected::after, .card.hint-from::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffe866;
+  mix-blend-mode: multiply;
+}
+.card.hint-from::after { background: #8fe6ff; animation: blink .5s ease-in-out infinite alternate; }
 .card.hint-to, .column.hint-to::before { box-shadow: 0 0 0 5px #ff4fd8; }
 .column.hint-to::before { border-color: #ff4fd8; }
 #stock.hint-to { outline: 5px solid #ff4fd8; outline-offset: 6px; }
-@keyframes blink { to { background-color: #bdf3ff; } }
+@keyframes blink { to { opacity: .2; } }
 .card.ghost { visibility: hidden; }
 #drag { position: fixed; z-index: 10; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0,0,0,.45)); }
 
@@ -201,5 +194,5 @@ button:disabled { opacity: .45; cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) {
   #confetti { display: none; }
-  #win .panel, .card.hint-from { animation: none; }
+  #win .panel, .card.hint-from::after { animation: none; }
 }
