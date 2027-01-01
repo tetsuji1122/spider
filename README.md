@@ -56,7 +56,17 @@ python3 -m http.server 8000
 | `index.html` / `style.css` | 画面 |
 | `game.js` | ゲームロジック(DOM非依存) |
 | `ui.js` | 描画・操作・保存 |
+| `img/cards/` | カードの画像 |
 | `test/game.test.js` | ロジックのテスト |
+
+## クレジット
+
+トランプのイラスト：いらすとや
+<https://www.irasutoya.com/2017/05/card.html>
+
+`img/cards/` の画像の著作権はいらすとや(みふねたかし)にあります。非商用の個人ゲームとして使っています。画像だけを取り出して再配布することはできません。利用条件は[ご利用について](https://www.irasutoya.com/p/terms.html)を確認してください。
+
+画像が読み込めない場合は、表は数字とスートの文字、裏はCSSの模様で表示します。
 
 ## テスト
 
