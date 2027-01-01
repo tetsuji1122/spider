@@ -1,6 +1,6 @@
 // オフラインで遊べるようにする Service Worker
 // VERSION は配信ファイルの内容から決まる値。ファイルを変えて npm test を実行すると、設定すべき値が表示される
-const VERSION = '7802898da570';
+const VERSION = 'd27ecdbd5779';
 
 // 同じオリジン(github.io)の他のサイトのキャッシュを消さないように接頭辞を付ける
 const PREFIX = 'spider-';
