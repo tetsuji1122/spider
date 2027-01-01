@@ -7,7 +7,6 @@
   // U+FE0E で絵文字表示を防ぐ
   const SUITS = ['♠', '♥', '♣', '♦'].map((c) => c + '\uFE0E');
   const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-  const SUIT_FILES = ['spade', 'heart', 'club', 'diamond']; // SUITS と同じ順
   const DRAG_THRESHOLD = 8;
   const DOUBLE_TAP_MS = 400;
 
@@ -99,52 +98,15 @@
     return { down, up };
   }
 
-  // ---------- 絵柄 ----------
-  // 読み込めた画像だけを使う。読み込み前・失敗時は文字とCSSの模様のまま
-  const artPath = (name) => `img/cards/${name}.png`;
-  const loadedArt = new Set();
-  const artName = (card) => (card.up
-    ? `card_${SUIT_FILES[card.s]}_${String(card.r).padStart(2, '0')}`
-    : 'card_back');
-
-  function addArt(el) {
-    const img = document.createElement('img');
-    img.src = artPath(el.dataset.art);
-    img.alt = '';
-    el.appendChild(img);
-    el.classList.add('art');
-  }
-
-  function preloadArt() {
-    const names = ['card_back'];
-    SUIT_FILES.forEach((_, s) => {
-      for (let r = 1; r <= 13; r++) names.push(artName({ s, r, up: true }));
-    });
-    names.forEach((name) => {
-      const img = new Image();
-      img.onload = () => {
-        loadedArt.add(name);
-        // すでに表示しているカードにも反映する
-        document.querySelectorAll(`[data-art="${name}"]:not(.art)`).forEach((el) => {
-          if (el.id === 'stock') el.classList.add('art');
-          else addArt(el);
-        });
-      };
-      img.src = artPath(name);
-    });
-  }
-
   function cardElement(card) {
     const el = document.createElement('div');
-    el.dataset.art = artName(card);
     if (!card.up) {
       el.className = 'card down';
-    } else {
-      el.className = isRed(card.s) ? 'card red' : 'card';
-      el.innerHTML = `<div class="corner"><span>${RANKS[card.r]}</span><span>${SUITS[card.s]}</span></div>`
-        + `<div class="pip">${SUITS[card.s]}</div>`;
+      return el;
     }
-    if (loadedArt.has(el.dataset.art)) addArt(el);
+    el.className = isRed(card.s) ? 'card red' : 'card';
+    el.innerHTML = `<div class="corner"><span>${RANKS[card.r]}</span><span>${SUITS[card.s]}</span></div>`
+      + window.CardArt.cardSvg(card.s, card.r);
     return el;
   }
 
@@ -205,8 +167,6 @@
     const stock = $('stock');
     stock.textContent = deals ? `山札 残り${deals}` : '山札なし';
     stock.disabled = !deals;
-    stock.dataset.art = 'card_back';
-    stock.classList.toggle('art', loadedArt.has('card_back'));
     stock.classList.toggle('empty', !deals);
     stock.classList.toggle('hint-to', hint === 'deal');
   }
@@ -460,7 +420,6 @@
   setInterval(tick, 500);
   setInterval(save, 5000);
 
-  preloadArt();
   if (load()) {
     render();
     if (S.isWon(game.state)) showWin();

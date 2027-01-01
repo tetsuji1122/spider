@@ -72,7 +72,6 @@ button:disabled { opacity: .45; cursor: default; }
   box-shadow: 3px 3px 0 #dfe6f3, 5px 5px 0 #1d4f9c;
   text-shadow: 0 1px 3px #000;
 }
-#stock.art { background: url("img/cards/card_back.png") center / 118% auto; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; }
 #stock.empty { background: none; border-style: dashed; box-shadow: none; }
 
 #board { position: relative; flex: 1; min-height: 0; touch-action: none; }
@@ -114,28 +113,15 @@ button:disabled { opacity: .45; cursor: default; }
   letter-spacing: -.04em;
   white-space: nowrap;
 }
-.pip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--ch) * .08);
-  text-align: center;
-  font-size: calc(var(--cw) * .66);
-  line-height: 1;
-}
 /* 上段は大きな数字とスート、その下に絵柄 */
-.card img {
+.card .art {
   position: absolute;
   left: 0;
-  bottom: 1px;
+  bottom: 3px;
   width: 100%;
-  height: calc(var(--ch) - var(--cw) * .37 - 2px);
-  object-fit: contain;
+  height: calc(var(--ch) - var(--cw) * .37 - 6px);
   pointer-events: none;
 }
-.card.art .pip { display: none; }
-.card.down.art { background: #fff; border: 1px solid #555; }
-.card.down img { top: 0; height: 100%; object-fit: cover; }
 .card.selected { background: #fff3a6; box-shadow: 0 0 0 3px #ffb300; }
 .card.hint-from { animation: blink .5s ease-in-out infinite alternate; box-shadow: 0 0 0 4px #00d5ff; }
 .card.hint-to, .column.hint-to::before { box-shadow: 0 0 0 5px #ff4fd8; }
